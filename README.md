@@ -4,7 +4,7 @@ Projeto baseado no microkernel fornecido na disciplina de Sistemas Operacionais.
 Esta versao adiciona tratamento de traps, timer via OpenSBI e escalonamento
 Round-Robin preemptivo.
 
-Autores do relatorio: Henrique Braz Ramos e Davi K. Davila.
+Autores: Henrique Braz Ramos e Davi K. Davila.
 
 ## Como compilar
 

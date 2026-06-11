@@ -1,0 +1,13 @@
+instrucoes para o Github Codespace!
+
+sudo apt update
+sudo apt install -y gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf qemu-system-misc make
+
+*Compile:
+
+make clean
+make
+
+*Execute no QEMU:
+
+make run

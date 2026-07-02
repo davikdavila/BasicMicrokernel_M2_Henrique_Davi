@@ -10,7 +10,7 @@ CFLAGS = -march=rv64gc -mabi=lp64 \
 
 OBJS = start.o trap_entry.o context.o \
        main.o task.o scheduler.o timer.o trap.o \
-       uart.o string.o memory.o
+       uart.o string.o memory.o fs.o block.o
 
 all: kernel.elf
 
@@ -49,6 +49,12 @@ string.o: kernel/string.c
 
 memory.o: kernel/memory.c
 	$(CROSS)gcc $(CFLAGS) -c kernel/memory.c -o memory.o
+
+fs.o: kernel/fs.c
+	$(CROSS)gcc $(CFLAGS) -c kernel/fs.c -o fs.o
+
+block.o: drivers/block.c
+	$(CROSS)gcc $(CFLAGS) -c drivers/block.c -o block.o
 
 run: kernel.elf
 	qemu-system-riscv64 -machine virt -bios default -nographic -serial mon:stdio -kernel kernel.elf
